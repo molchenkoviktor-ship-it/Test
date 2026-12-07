@@ -1,0 +1,8 @@
+{
+  "name": "Аудит та Консолідація ТТ",
+  "description": "Система оцінки торгових точок за стандартами чек-листа та консолідація даних в загальній таблиці.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="40" fill="#2563eb"/>
+  <rect x="40" y="36" width="112" height="128" rx="16" fill="#ffffff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.15))"/>
+  <rect x="68" y="24" width="56" height="20" rx="8" fill="#1d4ed8"/>
+  <circle cx="96" cy="34" r="4" fill="#ffffff"/>
+  <!-- Checklist Lines -->
+  <rect x="64" y="66" width="64" height="8" rx="4" fill="#93c5fd"/>
+  <rect x="64" y="94" width="64" height="8" rx="4" fill="#93c5fd"/>
+  <rect x="64" y="122" width="50" height="8" rx="4" fill="#cbd5e1"/>
+  <!-- Checkmark -->
+  <path d="M48 68 L54 74 L64 60" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 96 L54 102 L64 88" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="56" cy="126" r="4" fill="#94a3b8"/>
+</svg>

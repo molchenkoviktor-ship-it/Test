@@ -1,0 +1,433 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Typographic hierarchy scale */
+  /* Головні заголовки екранів (Title 1): font-size: 24px; line-height: 30px; font-weight: 700 */
+  --text-2xl: 24px;
+  --text-2xl--line-height: 30px;
+
+  /* Заголовки блоків/карток (Title 2): font-size: 20px; line-height: 26px; font-weight: 600 */
+  --text-xl: 20px;
+  --text-xl--line-height: 26px;
+
+  /* Основний текст (body, inputs, списки): font-size: 16px; line-height: 24px; font-weight: 400 */
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+
+  /* Другорядні кнопки та таби: font-size: 14px; font-weight: 500 */
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+
+  /* Дрібні підказки, дати, бейджі статусів: font-size: 12px; line-height: 16px; font-weight: 500 */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+
+  /* Мінімальний читабельний поріг (Micro-text) */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 15px;
+
+  --text-3xs: 10px;
+  --text-3xs--line-height: 14px;
+}
+
+@layer base {
+  :root {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  /* 3. Основний текст (body, inputs, списки) & 5. Мобільна оптимізація Safari >= 16px */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px !important;
+    line-height: 24px !important;
+    font-weight: 400;
+  }
+
+  /* 4. Відображення цифр і таблиць (tabular numbers) */
+  .tabular-nums,
+  .font-mono,
+  table,
+  td,
+  th,
+  [data-tabular="true"] {
+    font-feature-settings: "tnum" 1, "cv05" 1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* High-Contrast Apple Design System (Cards, Frames & Navigation) */
+.ios-glass-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px -4px rgba(15, 23, 42, 0.08), 0 2px 8px -1px rgba(15, 23, 42, 0.03);
+}
+
+.ios-glass-frame {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05);
+}
+
+.ios-glass-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+}
+
+.ios-glass-dock {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+}
+
+/* Apple Menu & Action Buttons */
+.ios-glass-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-0.5px);
+}
+
+.ios-glass-btn:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+/* iOS 27 Primary Glass Button (Electric Sapphire Glass) */
+.ios-glass-btn-primary {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.96) 0%, rgba(29, 78, 216, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 26px -4px rgba(37, 99, 235, 0.46), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 2px 0 rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-btn-primary:hover {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.98) 0%, rgba(37, 99, 235, 1) 100%);
+  box-shadow: 0 12px 32px -4px rgba(37, 99, 235, 0.58), inset 0 2px 1.5px 0 rgba(255, 255, 255, 0.75);
+  transform: translateY(-0.5px);
+}
+
+.ios-glass-btn-primary:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* iOS 27 Danger Glass Button (Crimson Ruby Glass) */
+.ios-glass-btn-danger {
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.95) 0%, rgba(190, 18, 60, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 26px -4px rgba(225, 29, 72, 0.42), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 2px 0 rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-btn-danger:hover {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.98) 0%, rgba(225, 29, 72, 1) 100%);
+  box-shadow: 0 12px 32px -4px rgba(225, 29, 72, 0.52), inset 0 2px 1.5px 0 rgba(255, 255, 255, 0.75);
+  transform: translateY(-0.5px);
+}
+
+.ios-glass-btn-danger:active {
+  transform: scale(0.97) translateY(0);
+}
+
+/* iOS 27 Menu Trigger (Top Bar Obsidian Glass Pill) */
+.ios-glass-menu-trigger {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(2, 6, 23, 0.96) 100%);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 6px 20px -2px rgba(15, 23, 42, 0.32), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-menu-trigger:hover {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 26px -2px rgba(15, 23, 42, 0.42), inset 0 2px 1.5px 0 rgba(255, 255, 255, 0.48);
+  transform: translateY(-0.5px);
+}
+
+.ios-glass-menu-trigger:active {
+  transform: scale(0.96) translateY(0);
+}
+
+/* High-Contrast Menu Item */
+.ios-glass-menu-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-menu-item:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.08);
+  transform: translateY(-0.5px);
+}
+
+.ios-glass-menu-item:active {
+  transform: scale(0.98) translateY(0);
+}
+
+.ios-glass-menu-item-active {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.14);
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+/* Solid High-Contrast Side Drawer */
+.ios-glass-drawer {
+  background: #ffffff;
+  border-left: 1px solid #cbd5e1;
+  box-shadow: -16px 0 50px 0 rgba(15, 23, 42, 0.22);
+}
+
+/* iOS 27 Inset Recessed Surface */
+.ios-glass-inset {
+  background: rgba(241, 245, 249, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 2px 4px 0 rgba(15, 23, 42, 0.04), 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Print optimizations for printable checklist / act */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+  .print-p-0 {
+    padding: 0 !important;
+  }
+  .print-shadow-none {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}
+
+/* 3. Головні кнопки (CTA): font-size: 16px; font-weight: 600; min-height: 48px; */
+.ios-glass-btn-primary,
+.btn-cta,
+.btn-primary,
+button.btn-cta,
+button.btn-primary {
+  font-size: 16px !important;
+  line-height: 24px !important;
+  font-weight: 600 !important;
+  min-height: 48px !important;
+}
+
+/* 3. Другорядні кнопки та таби: font-size: 14px; font-weight: 500; */
+.ios-glass-btn,
+.ios-glass-dock button,
+.btn-secondary,
+.tab-button,
+nav button,
+[role="tab"] {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 500 !important;
+}
+
+/* 3. Заголовки блоків/карток (Title 2): font-size: 20px; line-height: 26px; font-weight: 600; */
+.title-2,
+.card-title,
+.block-title,
+.typo-headline,
+.text-headline {
+  font-size: 20px !important;
+  line-height: 26px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+/* 3. Головні заголовки екранів (Title 1): font-size: 24px; line-height: 30px; font-weight: 700; */
+.title-1,
+.screen-title,
+.typo-screen-title,
+.text-screen-title {
+  font-size: 24px !important;
+  line-height: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+}
+
+/* 3. Основний текст (body, inputs, списки): font-size: 16px; line-height: 24px; font-weight: 400; */
+.typo-body,
+.text-body,
+.body-text {
+  font-size: 16px !important;
+  line-height: 24px !important;
+  font-weight: 400 !important;
+}
+
+/* 3. Дрібні підказки, дати, бейджі статусів: font-size: 12px; line-height: 16px; font-weight: 500 (Medium); */
+.caption,
+.footnote,
+.badge-status,
+.hint-text,
+.typo-caption,
+.text-caption,
+.status-badge {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  font-weight: 500 !important;
+}
+
+/* 4. Відображення цифр і таблиць (tabular numbers) */
+.tabular-numbers,
+.tnum,
+.tabular-nums,
+.font-mono,
+table,
+td,
+th,
+.score-cell,
+.counter-num,
+.stat-value,
+[data-tabular="true"] {
+  font-feature-settings: "tnum" 1, "cv05" 1 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+@utility text-2xs {
+  font-size: 11px;
+  line-height: 15px;
+}
+
+@utility text-3xs {
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.text-2xs {
+  font-size: 11px !important;
+  line-height: 15px !important;
+}
+
+.text-3xs {
+  font-size: 10px !important;
+  line-height: 14px !important;
+}
+
+/* 5. Мобільна оптимізація: суворо не менше 16px для input, select, textarea для запобігання автозуму iOS Safari */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+input[type="number"] {
+  font-size: 16px !important;
+  line-height: 24px !important;
+}
+
+/* Компактна верхня панель журналу чек-листів */
+.compact-checklist-bar input:not([type="checkbox"]):not([type="radio"]),
+.compact-checklist-bar select {
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+.compact-checklist-bar .compact-cta-btn {
+  font-size: 12px !important;
+  line-height: 16px !important;
+  min-height: 32px !important;
+}
+
+.compact-checklist-bar .ios-glass-btn {
+  font-size: 11px !important;
+  line-height: 15px !important;
+}
+
+/* 3. Статуси проходження аудиту (Семантичний контраст):
+   - Успішно / Відповідає: текст #059669, фон #ECFDF5, рамка #A7F3D0
+   - Увага / Частково: текст #D97706, фон #FFFBEB, рамка #FDE68A
+   - Порушення / Невідповідність: текст #DC2626, фон #FEF2F2, рамка #FECACA
+   - Інформація / В процесі: текст #2563EB, фон #EFF6FF, рамка #BFDBFE
+*/
+.status-success,
+.badge-success {
+  color: #059669 !important;
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+.status-warning,
+.badge-warning {
+  color: #d97706 !important;
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+.status-danger,
+.badge-danger {
+  color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+  border-color: #fecaca !important;
+}
+
+.status-info,
+.badge-info {
+  color: #2563eb !important;
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+/* Safe area padding utilities for smartphones */
+.pb-safe {
+  padding-bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem)) !important;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+

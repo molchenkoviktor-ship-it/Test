@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /audits/{auditId} {
+      allow read, write: if true;
+    }
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
+    match /stores/{storeId} {
+      allow read, write: if true;
+    }
+    // Deprecated collections — explicitly blocked so stale cached PWA clients stop burning quota
+    match /presence/{sessionId} {
+      allow read, write: if false;
+    }
+    match /audit_photos/{auditId} {
+      allow read, write: if false;
+    }
+  }
+}
